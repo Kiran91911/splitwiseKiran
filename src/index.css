@@ -1,0 +1,784 @@
+/* ========================================
+   DESIGN TOKENS
+   ======================================== */
+:root {
+  --color-lightest: #fff4e6;
+  --color-light: #ffe8cc;
+  --color-medium: #ffa94d;
+  --color-dark: #ff922b;
+  --color-primary: #ff922b;
+  --color-success: #66a80f;
+  --color-danger: #e03131;
+  --color-text: #495057;
+  --color-text-light: #868e96;
+  --bg-sidebar: #fff9f0;
+  --bg-main: #ffffff;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+  --transition: all 0.2s ease;
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+body {
+  height: 100vh;
+  color: var(--color-text);
+  background: #f8f9fa;
+}
+
+#root {
+  height: 100vh;
+}
+
+/* ========================================
+   LAYOUT
+   ======================================== */
+.app {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: 100vh;
+}
+
+.sidebar {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--color-light);
+  padding: 2.4rem;
+  overflow-y: auto;
+}
+
+.main {
+  padding: 2.4rem;
+  overflow-y: auto;
+  background: var(--bg-main);
+}
+
+/* ========================================
+   TYPOGRAPHY HELPERS
+   ======================================== */
+.green { color: var(--color-success); }
+.red   { color: var(--color-danger); }
+
+/* ========================================
+   LOADING
+   ======================================== */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 1.6rem;
+  font-size: 1.8rem;
+  color: var(--color-text-light);
+}
+
+.spinner {
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 3px solid var(--color-light);
+  border-top-color: var(--color-dark);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-inline {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-text-light);
+  font-size: 1.4rem;
+}
+
+/* ========================================
+   ERROR / EMPTY
+   ======================================== */
+.error {
+  color: var(--color-danger);
+  font-size: 1.3rem;
+  padding: 0.8rem;
+  background: #fff5f5;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem;
+  color: var(--color-text-light);
+  font-size: 1.6rem;
+}
+
+/* ========================================
+   BUTTONS (Reusable)
+   ======================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.6rem;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1.4rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--color-medium);
+  color: #343a40;
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-dark);
+}
+
+.btn--secondary {
+  background: white;
+  color: var(--color-text);
+  border: 1px solid var(--color-light);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--color-lightest);
+  border-color: var(--color-medium);
+}
+
+.btn--danger {
+  background: #fff5f5;
+  color: var(--color-danger);
+  border: 1px solid #ffc9c9;
+}
+.btn--danger:hover:not(:disabled) {
+  background: #ffc9c9;
+}
+
+.btn--ghost {
+  background: var(--color-lightest);
+  color: var(--color-dark);
+  border: 1px solid var(--color-light);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-light);
+}
+
+.btn--small {
+  padding: 0.6rem 1.2rem;
+  font-size: 1.2rem;
+  background: var(--color-dark);
+  color: white;
+}
+.btn--small:hover:not(:disabled) {
+  background: #e67700;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--disabled,
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn__spinner {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* ========================================
+   INPUTS (Reusable)
+   ======================================== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-label {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.input-required {
+  color: var(--color-danger);
+  margin-left: 0.2rem;
+}
+
+.input-field {
+  font-family: inherit;
+  font-size: 1.4rem;
+  padding: 1rem;
+  border: 1px solid var(--color-light);
+  border-radius: var(--radius);
+  outline: none;
+  background: white;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.input-field:focus {
+  border-color: var(--color-dark);
+  box-shadow: 0 0 0 3px rgba(255, 146, 43, 0.15);
+}
+
+.input-field--error {
+  border-color: var(--color-danger);
+}
+
+.input-error {
+  font-size: 1.2rem;
+  color: var(--color-danger);
+}
+
+/* ========================================
+   TABS
+   ======================================== */
+.tabs {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 2.4rem;
+  border-bottom: 2px solid var(--color-lightest);
+  padding-bottom: 0.8rem;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.4rem;
+  cursor: pointer;
+  border-radius: var(--radius);
+  color: var(--color-text-light);
+  transition: var(--transition);
+}
+
+.tab:hover {
+  background: var(--color-lightest);
+  color: var(--color-text);
+}
+
+.tab--active {
+  background: var(--color-medium);
+  color: #343a40;
+  font-weight: bold;
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card--normal { padding: 2rem; }
+.card--small  { padding: 1.2rem; }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.6rem;
+}
+
+.card-title {
+  font-size: 1.8rem;
+  color: var(--color-text);
+}
+
+.card-subtitle {
+  font-size: 1.3rem;
+  color: var(--color-text-light);
+  margin-top: 0.2rem;
+}
+
+/* ========================================
+   AUTH SCREEN
+   ======================================== */
+.auth-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-lightest) 0%, var(--color-light) 100%);
+  padding: 2rem;
+}
+
+.auth-box {
+  background: white;
+  padding: 4rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.auth-box h1 {
+  font-size: 3.2rem;
+  color: var(--color-dark);
+  margin-bottom: 0.8rem;
+}
+
+.auth-box > p {
+  font-size: 1.4rem;
+  color: var(--color-text-light);
+  margin-bottom: 2.4rem;
+}
+
+.auth-form {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 0;
+}
+
+.auth-form h2 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-text);
+}
+
+.auth-toggle {
+  margin-top: 1.6rem;
+  font-size: 1.4rem;
+  color: var(--color-text-light);
+}
+
+.link {
+  background: none;
+  border: none;
+  color: var(--color-dark);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   SIDEBAR HEADER / USER INFO
+   ======================================== */
+.sidebar-header-top {
+  margin-bottom: 2rem;
+}
+
+.sidebar-header-top h1 {
+  font-size: 2.4rem;
+  color: var(--color-dark);
+  margin-bottom: 1.2rem;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.user-info span {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.logout-btn {
+  background: var(--color-lightest);
+  border: 1px solid var(--color-light);
+  color: var(--color-text);
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.logout-btn:hover {
+  background: var(--color-light);
+  color: var(--color-dark);
+}
+
+/* ========================================
+   GROUPS LIST
+   ======================================== */
+.groups-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.groups-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.groups-header h2 {
+  font-size: 1.6rem;
+  color: var(--color-text);
+}
+
+.groups-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.groups-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.6rem;
+  background: white;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  border: 2px solid transparent;
+}
+
+.groups-list li:hover {
+  border-color: var(--color-medium);
+}
+
+.groups-list li.selected {
+  border-color: var(--color-dark);
+  background: var(--color-lightest);
+}
+
+.group-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.group-info span {
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-light);
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0 0.4rem;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: var(--color-danger);
+}
+
+/* ========================================
+   FORMS (Group, Expense, Invite)
+   ======================================== */
+.form-add-group,
+.form-add-expense,
+.form-invite {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-add-group {
+  background: white;
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-add-expense,
+.form-invite {
+  background: var(--color-lightest);
+  padding: 2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.split-with {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: var(--radius);
+}
+
+.split-with-label {
+  width: 100%;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 1.8rem;
+  height: 1.8rem;
+  accent-color: var(--color-dark);
+}
+
+/* ========================================
+   WELCOME SCREEN
+   ======================================== */
+.welcome {
+  text-align: center;
+  margin-top: 20vh;
+}
+
+.welcome h2 {
+  font-size: 3.2rem;
+  color: var(--color-dark);
+  margin-bottom: 1.6rem;
+}
+
+.welcome p {
+  font-size: 1.6rem;
+  color: var(--color-text-light);
+  margin-bottom: 1rem;
+}
+
+/* ========================================
+   GROUP DETAIL
+   ======================================== */
+.group-detail {
+  max-width: 700px;
+}
+
+.group-detail h2 {
+  font-size: 2.4rem;
+  margin-bottom: 2rem;
+  color: var(--color-text);
+}
+
+/* ========================================
+   EXPENSES
+   ======================================== */
+.expenses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.6rem;
+}
+
+.expenses-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.expense-info {
+  flex: 1;
+  min-width: 140px;
+}
+
+.expense-desc {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.expense-date {
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+}
+
+.expense-amount {
+  text-align: right;
+  min-width: 100px;
+}
+
+.expense-amount .amount {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-dark);
+}
+
+.expense-amount .paid-by {
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+}
+
+.expense-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+/* ========================================
+   MEMBERS
+   ======================================== */
+.members-tab h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1.6rem;
+  color: var(--color-text);
+}
+
+.members-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.member-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.member-name {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.member-email {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+}
+
+.member-balance {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* ========================================
+   INVITE
+   ======================================== */
+.invite-tab h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  color: var(--color-text);
+}
+
+.invite-tab > p {
+  font-size: 1.4rem;
+  color: var(--color-text-light);
+  margin-bottom: 1.6rem;
+}
+
+.success-message {
+  padding: 1.2rem;
+  background: #d3f9d8;
+  color: #2b8a3e;
+  border-radius: var(--radius);
+  font-size: 1.4rem;
+  margin: 1.6rem 0;
+}
+
+.current-members {
+  margin-top: 2rem;
+}
+
+.current-members h4 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.current-members ul {
+  list-style: none;
+}
+
+.current-members li {
+  padding: 0.8rem 0;
+  font-size: 1.4rem;
+  color: var(--color-text-light);
+  border-bottom: 1px solid var(--color-lightest);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    max-height: 40vh;
+    border-right: none;
+    border-bottom: 1px solid var(--color-light);
+  }
+
+  .expense-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .expense-amount {
+    text-align: left;
+  }
+
+  .expense-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+

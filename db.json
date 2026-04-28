@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "_id": "17773880812071",
+      "username": "testuser",
+      "email": "test@example.com",
+      "password": "$2b$10$K.D.ikwsfvrU0g2dwQRLWO4RAdJjdPCVjKz25COCtkozY9Of.ehXa",
+      "createdAt": "2026-04-28T14:54:41.207Z",
+      "updatedAt": "2026-04-28T14:54:41.207Z"
+    },
+    {
+      "_id": "17773887273991",
+      "username": "kiran",
+      "email": "kiran8074091911@gmail.com",
+      "password": "$2b$10$iLRcFI37pO1i0xGgCyMlx.IDYsUPGBWFRyzKkRrAJvQ7iQ5eZOBvq",
+      "createdAt": "2026-04-28T15:05:27.399Z",
+      "updatedAt": "2026-04-28T15:05:27.399Z"
+    }
+  ],
+  "groups": [
+    {
+      "_id": "17773890630521",
+      "name": "minee",
+      "members": [
+        {
+          "_id": "17773890630522",
+          "name": "kiran",
+          "email": "kiran8074091911@gmail.com",
+          "balance": 0
+        },
+        {
+          "_id": "17773890687513",
+          "name": "dedededd",
+          "email": "bhrugumalla91911@gmail.com",
+          "balance": 0
+        }
+      ],
+      "expenses": [],
+      "createdBy": "17773887273991",
+      "createdAt": "2026-04-28T15:11:03.052Z",
+      "updatedAt": "2026-04-28T15:11:03.052Z"
+    }
+  ]
+}
